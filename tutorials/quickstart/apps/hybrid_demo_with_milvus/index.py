@@ -70,19 +70,25 @@ def random_embedding(texts):
 
 dense_dim = 768
 ef = random_embedding
-
+print("------------------BGEM3EmbeddingFunction--------------------")
 # BGE-M3 model can embed texts as dense and sparse vectors.
 # It is included in the optional `model` module in pymilvus, to install it,
 # simply run "pip install pymilvus[model]".
-from pymilvus.model.hybrid import BGEM3EmbeddingFunction
+import os
+os.environ["HF_HUB_OFFLINE"] = "1"
 
-ef = BGEM3EmbeddingFunction(use_fp16=False, device="cuda")
+from pymilvus.model.hybrid import BGEM3EmbeddingFunction
+print("-------2---------------")
+ef = BGEM3EmbeddingFunction( model_name = "/home/hongli/HuggingFace/BAAI/bge-m3" ,use_fp16=False, device="cpu")
 dense_dim = ef.dim["dense"]
+print("-------3---------------")
 
 docs_embeddings = ef(docs)
+print("-------4---------------")
 
 # 2. setup Milvus collection and index
 connections.connect("default", uri="milvus.db")
+print("-------5---------------")
 
 # Specify the data schema for the new Collection.
 fields = [

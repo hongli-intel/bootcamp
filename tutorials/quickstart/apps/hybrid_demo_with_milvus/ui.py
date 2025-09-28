@@ -14,7 +14,7 @@ st.image("./pics/Milvus_Logo_Official.png", width=200)
 
 @cache_resource
 def get_model():
-    ef = BGEM3EmbeddingFunction(use_fp16=False, device="cpu")
+    ef = BGEM3EmbeddingFunction(model_name = "/home/hongli/HuggingFace/BAAI/bge-m3", use_fp16=False, device="cpu")
     return ef
 
 

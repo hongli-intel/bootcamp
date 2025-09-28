@@ -1,0 +1,18 @@
+1 for behind firewall, predownload models to local: 
+/home/hongli/HuggingFace/BAAI/bge-m3
+https://huggingface.co/BAAI/bge-m3/tree/main
+ --config.json
+ --pytorch_model.bin (or model.safetensors, etc.)
+ --tokenizer.json
+ --vocab.txt (if needed)
+ --special_tokens_map.json
+ --tokenizer_config.json
+
+2 
+from pymilvus.model.hybrid import BGEM3EmbeddingFunction
+
+bge_m3 = BGEM3EmbeddingFunction(
+    model_name = '/home/hongli/HuggingFace/BAAI/bge-m3',  # <--- Use your local path
+    device = 'cpu',
+    use_fp16 = False
+)
